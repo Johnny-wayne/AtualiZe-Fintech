@@ -20,4 +20,7 @@ public class Gasto {
     public void listarGastos() {
         System.out.println("Listando gastos...");
     }
+
+    public double getValor() { return valor; }
+
 }

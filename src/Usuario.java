@@ -22,4 +22,8 @@ public class Usuario {
     public void visualizarPerfil() {
         System.out.println("Visualizando perfil do usuário: " + nome);
     }
+
+    public String getNome() { return nome; }
+    public String getEmail() { return email; }
+    public String getCpf() { return cpf; }
 }

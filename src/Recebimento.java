@@ -20,4 +20,6 @@ public class Recebimento {
     public void listarRecebimentos() {
         System.out.println("Listando recebimentos...");
     }
+
+    public double getValor() { return valor; }
 }
