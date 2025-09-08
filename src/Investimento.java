@@ -77,11 +77,6 @@ public class Investimento {
 
     @Override
     public String toString() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "  Nome: " + nome +
-                " | Tipo: " + tipo +
-                " | Valor: R$" + String.format("%.2f", valor) +
-                " | Juros a.a.: " + String.format("%.2f", jurosAoAno) + "%" +
-                " | Data Aplicação: " + dataAplicacao.format(formatter);
+        return "Investimento {Nome: " + nome + ", Tipo: " + tipo + ", Valor: R$" + String.format("%.2f", valor) + ", Juros a.a.: " + String.format("%.2f", jurosAoAno) + "%" + ", Data: " + dataAplicacao + "}";
     }
 }

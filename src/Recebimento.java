@@ -21,5 +21,14 @@ public class Recebimento {
         System.out.println("Listando recebimentos...");
     }
 
+    @Override
+    public String toString() {
+        return "Recebimento {Descrição: " + descricao + ", Valor: R$" + String.format("%.2f", valor) + ", Data: " + data + "}";
+    }
+
     public double getValor() { return valor; }
+
+    public void setValor(double valor) { this.valor = valor; }
+    public void setData(java.time.LocalDate data) { this.data = data; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
 }

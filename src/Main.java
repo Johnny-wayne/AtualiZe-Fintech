@@ -10,6 +10,12 @@ public class Main {
     private static List<Recebimento> recebimentos = new ArrayList<>();
     private static List<Gasto> gastos = new ArrayList<>();
     private static List<Investimento> investimentos = new ArrayList<>();
+    private static List<Conta> contas = new ArrayList<>();
+    private static List<MetaFinanceira> metas = new ArrayList<>();
+    private static List<LogAuditoria> logs = new ArrayList<>();
+    private static List<Notificacao> notificacoes = new ArrayList<>();
+    private static PreferenciasUsuario preferencias = new PreferenciasUsuario();
+    private static List<Anexo> anexos = new ArrayList<>();
 
     public static void main(String[] args) {
         System.out.println("===== FINTECH - SISTEMA DE CONTROLE FINANCEIRO =====");
@@ -21,7 +27,9 @@ public class Main {
             System.out.println("1 - Registrar Recebimento");
             System.out.println("2 - Registrar Gasto");
             System.out.println("3 - Gerenciar Investimentos"); // Nova opção
-            System.out.println("4 - Exibir Resumo Financeiro");
+            System.out.println("4 - Gerenciar Contas");
+            System.out.println("5 - Gerenciar Metas Financeiras");
+            System.out.println("6 - Exibir Resumo Financeiro");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
             opcao = lerInteiro(); // Usar método auxiliar para ler int
@@ -30,7 +38,9 @@ public class Main {
                 case 1 -> registrarRecebimento();
                 case 2 -> registrarGasto();
                 case 3 -> menuInvestimentos(); // Chama o novo menu de investimentos
-                case 4 -> exibirResumo();
+                case 4 -> menuContas();
+                case 5 -> menuMetas();
+                case 6 -> exibirResumo();
                 case 0 -> System.out.println("Saindo... Obrigado por usar o Fintech!");
                 default -> System.out.println("Opção inválida. Tente novamente.");
             }
@@ -249,6 +259,99 @@ public class Main {
 
         } else {
             System.out.println("Número de investimento inválido.");
+        }
+    }
+
+    // --- Menu de Contas ---
+    private static void menuContas() {
+        int opcao;
+        do {
+            System.out.println("\n===== CONTAS =====");
+            System.out.println("1 - Cadastrar Conta");
+            System.out.println("2 - Listar Contas");
+            System.out.println("0 - Voltar");
+            System.out.print("Escolha uma opção: ");
+            opcao = lerInteiro();
+            switch (opcao) {
+                case 1 -> cadastrarConta();
+                case 2 -> listarContas();
+                case 0 -> System.out.println("Voltando...");
+                default -> System.out.println("Opção inválida.");
+            }
+        } while (opcao != 0);
+    }
+    private static void cadastrarConta() {
+        System.out.print("Banco: ");
+        String banco = scanner.nextLine();
+        System.out.print("Número: ");
+        String numero = scanner.nextLine();
+        System.out.print("Tipo: ");
+        String tipo = scanner.nextLine();
+        Conta conta = new Conta();
+        conta.setBanco(banco);
+        conta.setNumero(numero);
+        conta.setTipo(tipo);
+        conta.setSaldo(0.0); // saldo inicial
+        contas.add(conta);
+        System.out.println("Conta cadastrada!");
+    }
+    private static void listarContas() {
+        if (contas.isEmpty()) {
+            System.out.println("Nenhuma conta cadastrada.");
+            return;
+        }
+        for (int i = 0; i < contas.size(); i++) {
+            System.out.println((i+1) + ". " + contas.get(i));
+        }
+    }
+
+    // --- Menu de Metas ---
+    private static void menuMetas() {
+        int opcao;
+        do {
+            System.out.println("\n===== METAS FINANCEIRAS =====");
+            System.out.println("1 - Cadastrar Meta");
+            System.out.println("2 - Listar Metas");
+            System.out.println("0 - Voltar");
+            System.out.print("Escolha uma opção: ");
+            opcao = lerInteiro();
+            switch (opcao) {
+                case 1 -> cadastrarMeta();
+                case 2 -> listarMetas();
+                case 0 -> System.out.println("Voltando...");
+                default -> System.out.println("Opção inválida.");
+            }
+        } while (opcao != 0);
+    }
+    private static void cadastrarMeta() {
+        System.out.print("Descrição da meta: ");
+        String descricao = scanner.nextLine();
+        System.out.print("Valor objetivo: ");
+        double valor = lerDouble();
+        System.out.print("Prazo (formato dd/MM/yyyy): ");
+        String prazoStr = scanner.nextLine();
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        java.util.Date prazo = null;
+        try {
+            prazo = sdf.parse(prazoStr);
+        } catch (Exception e) {
+            System.out.println("Data inválida. Usando data atual como prazo.");
+            prazo = new java.util.Date();
+        }
+        MetaFinanceira meta = new MetaFinanceira();
+        meta.setDescricao(descricao);
+        meta.setValorObjetivo(valor);
+        meta.setPrazo(prazo);
+        metas.add(meta);
+        System.out.println("Meta cadastrada!");
+    }
+    private static void listarMetas() {
+        if (metas.isEmpty()) {
+            System.out.println("Nenhuma meta cadastrada.");
+            return;
+        }
+        for (int i = 0; i < metas.size(); i++) {
+            System.out.println((i+1) + ". " + metas.get(i));
         }
     }
 }

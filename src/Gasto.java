@@ -23,4 +23,12 @@ public class Gasto {
 
     public double getValor() { return valor; }
 
+    public void setValor(double valor) { this.valor = valor; }
+    public void setData(java.time.LocalDate data) { this.data = data; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+
+    @Override
+    public String toString() {
+        return "Gasto {Categoria: " + categoria + ", Valor: R$" + String.format("%.2f", valor) + ", Data: " + data + "}";
+    }
 }

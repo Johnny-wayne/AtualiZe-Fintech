@@ -23,7 +23,15 @@ public class Usuario {
         System.out.println("Visualizando perfil do usuário: " + nome);
     }
 
+    @Override
+    public String toString() {
+        return "Usuário {Nome: " + nome + ", Email: " + email + ", CPF: " + cpf + "}";
+    }
+
     public String getNome() { return nome; }
     public String getEmail() { return email; }
     public String getCpf() { return cpf; }
+    public void setNome(String nome) { this.nome = nome; }
+    public void setEmail(String email) { this.email = email; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
 }
